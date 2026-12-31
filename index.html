@@ -59,7 +59,8 @@
   .cta:hover{background:var(--accent-d)}
   .ghost{display:inline-block;background:#fff;border:2px solid var(--sea);color:var(--sea-d);padding:15px 36px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
   .ghost:hover{background:var(--sea-d);color:#fff}
-  .hero-photo{margin:56px auto 0;width:calc(100% - 48px);max-width:1210px;height:440px;border-radius:10px;background:url("assets/key-visual.webp") center 42%/cover no-repeat}
+  .hero-photo{margin:56px auto 0;width:calc(100% - 48px);max-width:1210px;border-radius:10px;overflow:hidden}
+  .hero-photo img{display:block;width:100%;height:auto}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:30px 0 36px}
   .stat{border-top:2px solid var(--sea);padding-top:12px}
   .stat b{display:block;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:23px;line-height:1.35;font-weight:600}
@@ -115,7 +116,7 @@
   .sticky-cta{display:none}
   @media (max-width:760px){
     .hero{padding-top:56px}
-    .hero-photo{height:220px;margin-top:38px}
+    .hero-photo{margin-top:38px}
     .stats{grid-template-columns:1fr;gap:16px}
     section{padding:64px 0}
     .band{padding-bottom:64px}
@@ -162,7 +163,7 @@
 <body>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く"><span></span><span></span></button>
 <div class="site-menu" id="site-menu" aria-hidden="true">
-  <img class="menu-logo" src="assets/wordmark.webp" width="1000" height="424" alt="白浜会">
+  <img class="menu-logo" src="assets/wordmark.svg" width="1745" height="540" alt="白浜会">
   <nav aria-label="サイトメニュー">
     <a class="mlink" href="#service">サービス</a>
     <a class="mlink" href="#sample">診断サンプル</a>
@@ -183,7 +184,7 @@
 
 <div class="hero">
   <div class="wrap">
-    <img class="hero-logo" src="assets/wordmark.webp" width="1000" height="424" alt="白浜会">
+    <img class="hero-logo" src="assets/wordmark.svg" width="1745" height="540" alt="白浜会">
     <p class="area">南紀・熊野・白浜の、小規模な宿専門</p>
     <h1>外国人客は、もう来ています。<br>あとは<span class="u">「見つけてもらえる」</span>かどうかです。</h1>
     <p class="sub">白浜会は、南紀・熊野・白浜エリアの小規模な宿・体験事業者のために、Googleマップ、OTA（Booking.com等）、英語ページの整備をお手伝いします。立派なホームページを作ることが目的ではありません。外国人客の予約行動に、あなたの宿を接続することが目的です。</p>
@@ -193,7 +194,7 @@
       <a class="ghost" href="#price">サービスと料金を見る</a>
     </div>
   </div>
-  <div class="hero-photo" role="img" aria-label="白良浜の海と空を描いた白浜会のキービジュアル"></div>
+  <picture class="hero-photo" style="display:block"><source media="(min-width: 701px)" srcset="assets/recruit-hero-desktop.svg" width="1984" height="793"><img src="assets/recruit-hero-mobile.svg" width="1672" height="941" alt="白浜会のロゴと、白良浜を見渡す大学生5人のイラスト"></picture>
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b>713,562人泊</b><span>和歌山県の外国人宿泊客数（2025年・過去最高、前年比139.8%）。客は増えています</span></div>
@@ -344,7 +345,7 @@
 <section id="publications"><div class="wrap"><h2>白浜会の編集メディア</h2><div class="cards"><article class="card"><h3>Shirahama Days</h3><p>熊野から白浜へ。英語の旅程・交通・温泉ガイド。</p><a href="https://shirahamakai.github.io/website/days/">旅行ガイドを読む</a><ul style="margin-top:14px;padding-left:20px;font-size:14.5px;line-height:2"><li><a href="https://shirahamakai.github.io/website/days/kumano-to-shirahama/">熊野古道から白浜へ — 旅程・交通ガイド</a></li><li><a href="https://shirahamakai.github.io/website/days/adventure-world-shirahama/">アドベンチャーワールド白浜ガイド</a></li><li><a href="https://shirahamakai.github.io/website/days/sandanbeki-cave-shirahama/">三段壁洞窟ガイド</a></li></ul></article><article class="card"><h3>関西IR・地域ビジネスノート</h3><p>公式計画と、地域宿が今から準備できることを分けて整理。</p><a href="ir/ja/">地域事業者向けガイドと準備チェック</a></article><article class="card"><h3>Beyond Osaka: IR &amp; Kansai</h3><p>英語で読むIRの現状と、今の関西旅行に使える旅程の判断。</p><a href="ir/en/">Read the English travel edition</a></article></div></div></section>
 <footer id="contact">
   <div class="wrap">
-    <img class="f-logo" src="assets/wordmark.webp" width="1000" height="424" alt="白浜会">
+    <img class="f-logo" src="assets/wordmark.svg" width="1745" height="540" alt="白浜会">
     <h2 class="f-title">無料診断のお申し込み・ご相談</h2>
     <p>施設名と所在地をメールでお送りください。公式サイトや予約ページがあれば、URLも添えていただけると確認がスムーズです。</p>
     <p><a class="cta" href="mailto:shirahamakai2027@gmail.com?subject=%E7%99%BD%E6%B5%9C%E4%BC%9A%20%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">メールで無料診断を申し込む</a></p>

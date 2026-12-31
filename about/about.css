@@ -47,7 +47,8 @@
   .cta:hover{background:var(--accent-d)}
   .ghost{display:inline-block;background:#fff;border:2px solid var(--sea);color:var(--sea-d);padding:15px 36px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
   .ghost:hover{background:var(--sea-d);color:#fff}
-  .hero-photo{margin:56px auto 0;width:calc(100% - 48px);max-width:1210px;height:440px;border-radius:10px;background:url("../assets/key-visual.webp") center 42%/cover no-repeat}
+  .hero-photo{margin:56px auto 0;width:calc(100% - 48px);max-width:1210px;border-radius:10px;overflow:hidden}
+  .hero-photo img{display:block;width:100%;height:auto}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:30px 0 36px}
   .stat{border-top:2px solid var(--sea);padding-top:12px}
   .stat b{display:block;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:23px;line-height:1.35;font-weight:600}
@@ -102,7 +103,7 @@
   /* mobile */
   @media (max-width:760px){
     .hero{padding-top:56px}
-    .hero-photo{height:220px;margin-top:38px}
+    .hero-photo{margin-top:38px}
     .stats{grid-template-columns:1fr;gap:16px}
     section{padding:64px 0}
     .band{padding-bottom:64px}
