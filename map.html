@@ -11,6 +11,7 @@ body{margin:0;font:14px/1.6 var(--font-sans,system-ui,"Hiragino Sans","Yu Gothic
 main{max-width:1000px;margin:auto}
 .goal{background:var(--me);color:var(--meT);border-radius:10px;padding:14px;text-align:center}
 .goal b{display:block;font-size:20px;line-height:1.4}
+.goal span{display:inline-block}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0;font-size:12.5px}
 .key i{display:inline-block;width:26px;border-top:3px solid;vertical-align:middle;margin-right:5px}
 .scroll{overflow-x:auto}
@@ -38,11 +39,11 @@ button{font:inherit;color:inherit;background:var(--box);border:1px solid var(--b
 </head>
 <body>
 <main>
-<div class="goal"><b>白浜の観光客数を増やす</b>2030年秋の大阪IR開業までに、世界有数のリゾート地へ<br>ターゲット：熊野古道を訪れる欧米の知識層</div>
+<div class="goal"><b><span>BHAG：白浜を</span><span>アメリカの「ハワイ」、</span><span>ヨーロッパの「イビサ」と並ぶ</span><span>リゾート地へ</span></b></div>
 <div class="key">
 <span><i style="color:var(--money)"></i>お金</span><span><i style="color:var(--guest)"></i>客</span><span><i style="color:var(--info)"></i>情報・支援</span>
 <span><i></i>今ある、または決定済み</span><span><i style="border-top-style:dashed"></i>提案</span>
-<span><b>1〜7</b> 数字が小さいほど南航平の仕事と被る</span>
+<span><b>1〜6</b> 数字が小さいほど、7の南航平の仕事と被る</span>
 </div>
 <div class="scroll"><svg id="map" viewBox="0 0 724 792" role="group" aria-label="行政と商売の2軸に主体を置き、お金・客・情報の流れを矢印で描いた地図"></svg></div>
 </main>
@@ -69,21 +70,20 @@ fm:{n:"[FMビーチステーション](https://www.fm764.com/)",r:[["小竹幸",
 kii:{n:"[紀伊民報](https://www.agara.co.jp/)",r:[["小山雄希智",""]],w:["地域の新聞"]}};
 // 主体：id,中心x,中心y,名前,2行目,種類,幅,高さ,文字位置
 const N=[["town",207,44,"白浜町役場","大江町長・新田課長","",334,36],
-["iwa",104,138,"1. 岩永浩太","撮影・地図サイト","sm",90,40],["assoc",210,138,"2. 南紀白浜観光協会","新藤会長","sm",108,40],["sasaki",316,138,"3. 佐々木太樹","空き家活用","sm",90,40],
-["koto",104,187,"4. 琴塚恭子","湯めぐり","sm",90,40],["ito",210,187,"5. 伊藤悟文","Yanico広報","sm",108,40],["ezaka",316,187,"6. 江坂美樹","企業誘致","sm",90,40],
-["koizumi",104,233,"7. 小泉智稔","広報誌","sm",90,40],
-["minG",210,279,"南航平","外国人の数字を足す係","me",300,42],
-["air",446,450,"南紀白浜エアポート","岡田信一郎"],["inn",640,490,"宿・旅館組合","沼田組合長"],
-["bus",628,600,"明光バス","飯ヶ谷洋敏","",100],["minB",474,600,"南航平","小さな宿の外国人受け入れ整備係","me",180],["shoko",270,500,"白浜町商工会","稗田会長"],
+["iwa",108,140,"1. 岩永浩太","撮影・地図サイト","sm",96,40],["sasaki",210,140,"2. 佐々木太樹","空き家活用","sm",96,40],["koto",312,140,"3. 琴塚恭子","湯めぐり","sm",96,40],
+["ito",108,186,"4. 伊藤悟文","Yanico広報","sm",96,40],["ezaka",210,186,"5. 江坂美樹","企業誘致","sm",96,40],["koizumi",312,186,"6. 小泉智稔","広報誌","sm",96,40],
+["minG",210,235,"7. 南航平","外国人の数字を足す係","me",300,46],
+["assoc",129,330,"南紀白浜観光協会","新藤会長"],["air",446,450,"南紀白浜エアポート","岡田信一郎"],["inn",640,490,"宿・旅館組合","沼田組合長"],
+["bus",628,600,"明光バス","飯ヶ谷洋敏","",100],["minB",474,600,"7. 南航平","小さな宿の外国人受け入れ整備係","me",180],["shoko",270,500,"白浜町商工会","稗田会長"],
 ["fm",118,495,"FMビーチステーション","小竹幸・那須信吾"],["kii",118,595,"紀伊民報","小山雄希智"],["guest",546,762,"熊野古道を訪れる欧米の知識層","白浜の外から来る客（ターゲット）","",330]];
 // 流れ：種類,文字,提案=1,線,文字x,文字y,文字の揃え
 const F=[["money","宿泊税 年約6.5億円（2027年3月1日〜）",0,"M662 464V54Q662 44 652 44H378",520,38,"middle"],
-["money","補助金 収入の49.6%",0,"M196 62V114",203,82,"start"],
-["info","成果",0,"M80 112V66",87,82,"start"],
-["info","外国人の数字",1,"M362 272H366Q372 272 372 266V66",365,100,"end"],
-["info","",1,"M372 106H236V114",0,0,"start"],
-["info","宿泊データ",1,"M612 464V293Q612 283 602 283H364",490,278,"middle"],
-["info","催しの情報",0,"M168 117V106H52Q44 106 44 114V487Q44 495 50 495",51,350,"start"],
+["money","補助金 収入の49.6%",0,"M44 62V322Q44 330 52 330H60",52,293,"start"],
+["info","成果",0,"M110 90V66",117,82,"start"],
+["info","外国人の数字",1,"M362 226H366Q372 226 372 220V66",365,82,"end"],
+["info","外国人の数字",1,"M175 260V300",182,290,"start"],
+["info","宿泊データ",1,"M612 464V252Q612 242 602 242H364",490,237,"middle"],
+["info","催しの情報",0,"M80 356V466",86,382,"start"],
 ["info","地元への報道",0,"M182 582L232 528",214,562,"start"],
 ["guest","空路の客",0,"M511 458L569 476",541,452,"middle"],
 ["guest","バスの客",0,"M634 573V520",639,552,"start"],
@@ -100,7 +100,7 @@ let h='<defs>'+["money","guest","info"].map(k=>`<marker id="a-${k}" viewBox="0 0
 +'<text transform="translate(20 354) rotate(-90)" text-anchor="middle"><tspan font-weight="700">行政の度合い</tspan>　低 ← 町の制度と予算を決める・動かす → 高</text>'
 +'<text x="30" y="722"><tspan font-weight="700">商売の度合い</tspan>　低 ← 観光客に売って稼ぐ → 高</text>';
 const nodes=N.map(([i,x,y,a,b,c="",w=130,H=52,ty])=>`<g class="nd ${c}"${D[i]?` data-id="${i}" tabindex="0" role="button" aria-label="${a}（${b}）"`:""}><rect x="${x-w/2}" y="${y-H/2}" width="${w}" height="${H}" rx="8"/><text class="t" x="${x}" y="${y+(ty??-3)}" text-anchor="middle"${a.length>9&&w<200?` style="font-size:${c?10.5:11.5}px"`:""}>${a}</text><text class="j" x="${x}" y="${y+(c=="sm"||H<40?11:14)}" text-anchor="middle">${b}</text></g>`);
-h+='<path d="M54 112H152.5V162.5H267.5V112H366V306H54Z" fill="var(--box)" fill-opacity=".55" stroke="var(--sub)"/><text x="264" y="238" text-anchor="middle" style="font-size:13px;font-weight:700">地域活性化起業人 7名</text><path d="M352 300V590Q352 600 362 600H382" fill="none" stroke="var(--me)" stroke-width="2" stroke-dasharray="2 5"/>'
+h+='<rect x="54" y="92" width="312" height="176" rx="8" fill="var(--box)" stroke="var(--fg)" stroke-width="2"/><path d="M54 114V100Q54 92 62 92H358Q366 92 366 100V114Z" fill="var(--fg)"/><text x="210" y="108" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--bg)">地域活性化起業人（7名）</text><path d="M352 259V590Q352 600 362 600H382" fill="none" stroke="var(--me)" stroke-width="2" stroke-dasharray="2 5"/>'
 +F.map(([k,l,p,d])=>`<path d="${d}" fill="none" stroke="var(--${k})" stroke-width="2.5" ${p?'stroke-dasharray="6 4"':""} marker-end="url(#a-${k})"/>`).join("")
 +nodes.join("")
 +'<text class="lb" x="346" y="345" text-anchor="end">同じ人の2つの立場</text>'
